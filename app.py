@@ -37,10 +37,28 @@ st.markdown("""
 # 리소스 로드 함수
 @st.cache_resource
 def load_vguard_resources():
-    model_path = 'model/v_guard_classifier.h5'
-    scaler_path = 'model/v_guard_scaler.pkl'
-    model = tf.keras.models.load_model(model_path) if os.path.exists(model_path) else None
-    scaler = joblib.load(scaler_path) if os.path.exists(scaler_path) else None
+    # 현재 스크립트 파일(app.py)이 있는 위치를 기준으로 절대 경로 구성
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    model_path = os.path.join(BASE_DIR, 'model', 'v_guard_classifier.h5')
+    scaler_path = os.path.join(BASE_DIR, 'model', 'v_guard_scaler.pkl')
+    
+    model = None
+    scaler = None
+    
+    try:
+        if os.path.exists(model_path):
+            model = tf.keras.models.load_model(model_path)
+        else:
+            st.error(f"모델 파일을 찾을 수 없습니다: {model_path}")
+            
+        if os.path.exists(scaler_path):
+            scaler = joblib.load(scaler_path)
+        else:
+            st.error(f"스케일러 파일을 찾을 수 없습니다: {scaler_path}")
+            
+    except Exception as e:
+        st.error(f"리소스 로드 중 오류 발생: {e}")
+        
     return model, scaler
 
 def extract_and_scale(uploaded_file, scaler_model):
