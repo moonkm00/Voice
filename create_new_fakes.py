@@ -13,9 +13,9 @@ MAX_MEL_LEN = 600
 CHARS = " !,.?0123456789가-힣"
 CHAR_TO_ID = {c: i + 1 for i, c in enumerate(CHARS)}
 
-MODEL_PATH = "C:/TTS/final_tts_model.h5"
-METADATA_PATH = "C:/TTS/metadata.csv"
-SAVE_DIR = "C:/TTS/fake_kss"
+MODEL_PATH = "model/final_tts_model.h5"
+METADATA_PATH = "metadata.csv"
+SAVE_DIR = "fake_kss"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
 def text_to_seq(text):

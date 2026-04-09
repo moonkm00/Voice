@@ -19,7 +19,7 @@ def text_to_seq(text):
     return np.array([seq])
 
 # 2. 모델 로드
-MODEL_PATH = "C:/TTS/final_tts_model.h5"
+MODEL_PATH = "model/final_tts_model.h5"
 if not os.path.exists(MODEL_PATH):
     print(f"❌ 모델 파일을 찾을 수 없습니다: {MODEL_PATH}")
     exit()

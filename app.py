@@ -37,8 +37,8 @@ st.markdown("""
 # 리소스 로드 함수
 @st.cache_resource
 def load_vguard_resources():
-    model_path = 'C:/TTS/v_guard_classifier.h5'
-    scaler_path = 'C:/TTS/v_guard_scaler.pkl'
+    model_path = 'model/v_guard_classifier.h5'
+    scaler_path = 'model/v_guard_scaler.pkl'
     model = tf.keras.models.load_model(model_path) if os.path.exists(model_path) else None
     scaler = joblib.load(scaler_path) if os.path.exists(scaler_path) else None
     return model, scaler
@@ -117,17 +117,17 @@ elif menu == "📊 데이터 분석 리포트":
     
     with t2_c1:
         st.markdown("#### 🌡️ 특징 상관관계 히트맵 (Correlation)")
-        if os.path.exists("correlation_heatmap.png"):
-            st.image("correlation_heatmap.png", use_container_width=True)
+        if os.path.exists("picture/correlation_heatmap.png"):
+            st.image("picture/correlation_heatmap.png", use_container_width=True)
         
         st.markdown("#### 📉 오차 행렬 분석 (Confusion Matrix)")
-        if os.path.exists("confusion_matrix.png"):
-            st.image("confusion_matrix.png", use_container_width=True)
+        if os.path.exists("picture/confusion_matrix.png"):
+            st.image("picture/confusion_matrix.png", use_container_width=True)
             
     with t2_c2:
         st.markdown("#### 🧬 클래스별 음향 특징 분포 비교")
-        if os.path.exists("feature_distribution.png"):
-            st.image("feature_distribution.png", use_container_width=True)
+        if os.path.exists("picture/feature_distribution.png"):
+            st.image("picture/feature_distribution.png", use_container_width=True)
 
 elif menu == "📈 모델 성능 및 검증":
     st.title("📈 딥러닝 모델 학습 과정 및 정밀 검증")
@@ -136,8 +136,8 @@ elif menu == "📈 모델 성능 및 검증":
     
     with t3_c1:
         st.markdown("#### 📈 모델 학습 곡선 (Learning Curve)")
-        if os.path.exists("learning_curve.png"):
-            st.image("learning_curve.png", use_container_width=True)
+        if os.path.exists("picture/learning_curve.png"):
+            st.image("picture/learning_curve.png", use_container_width=True)
         
         st.markdown("#### ⚖️ 실제값 VS 예측값 차트 (Actual vs Predicted)")
         if os.path.exists("actual_vs_predicted.png"):
@@ -145,6 +145,6 @@ elif menu == "📈 모델 성능 및 검증":
             
     with t3_c2:
         st.markdown("#### 📂 ROC 분석 (ROC Curve Analysis)")
-        if os.path.exists("roc_curve.png"):
-            st.image("roc_curve.png", use_container_width=True)
+        if os.path.exists("picture/roc_curve.png"):
+            st.image("picture/roc_curve.png", use_container_width=True)
             st.info("AUC(Area Under Curve) 점수가 1.0에 가까울수록 모델의 변별력이 완벽함을 의미합니다.")
